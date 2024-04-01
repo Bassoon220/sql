@@ -12,7 +12,7 @@ Steps to complete this part of the homework:
 - Go to File > Open Database
 - Navigate to your farmersmarket.db 
 	- This will be wherever you cloned the GH Repo (within the **SQL** folder)
-	- ![db_browser_for_sqlite_choose_db.png](./images/db_browser_for_sqlite_choose_db.png)
+	- ![db_browser_for_sqlite_choose_db.png](./images/01_db_browser_for_sqlite_choose_db.png)
 
 #### 2) Configure your windows
 By default, DB Browser for SQLite has three windows, with four tabs in the main window and three tabs in the bottom right window
@@ -23,7 +23,7 @@ By default, DB Browser for SQLite has three windows, with four tabs in the main 
 	- Switch this to DB Schema tab (very bottom)
 
 Your screen should look like this (or very similar)
-![db_browser_for_sqlite.png](./images/db_browser_for_sqlite.png)
+![db_browser_for_sqlite.png](./images/01_db_browser_for_sqlite.png)
 
 #### 3) The farmersmarket.db
 There are 10 tables in the Main Window:
@@ -39,11 +39,11 @@ There are 10 tables in the Main Window:
 10) zip_data
 
 Switch to the Browse Data tab, booth is selected by default
- <img src="./images/the_browse_data_tab.png" width="900"> 
+ ![01_the_browse_data_tab.png](./images/01_the_browse_data_tab.png) 
 
 
 Using the table drop down at the top left, explore some of the contents of the database
- <img src="./images/the_table_drop_down_at_the_top_left.png" width="200"> 
+![01_the_table_drop_down_at_the_top_left.png](./images/01_the_table_drop_down_at_the_top_left.png)
 
 Move on to the Logical Data Model task when you have looked through the tables
 
@@ -58,7 +58,7 @@ I diagramed the following four tables:
 - vendor
 - vendor_inventory
 
-<img src="./images/farmers_market_logical_model_partial.png" width="500"> 
+![01_farmers_market_logical_model_partial.png](./images/01_farmers_market_logical_model_partial.png)
 
 
 Your task: choose two tables and create a logical data model. There are lots of tools you can do this (including drawing this by hand), but I'd recommend [Draw.io](https://www.drawio.com/) or [LucidChart](https://www.lucidchart.com/pages/). 
@@ -74,6 +74,6 @@ Please do not pick the exact same tables that I have already diagramed. For exam
 - You will need to use the Browse Data tab in the main window to figure out the relationship types.
 - You can't diagram tables that don't share a common column
 	- These are the tables that are connected
-	-  <img src="./images/farmers_market_conceptual_model.png" width="600"> 
+	-  ![01_farmers_market_conceptual_model.png](./images/01_farmers_market_conceptual_model.png)
 - The column names can be found in a few spots (DB Schema window in the bottom right, the Database Structure tab in the main window by expanding each table entry, at the top of the Browse Data tab in the main window)
 
