@@ -4,6 +4,9 @@
     --color-text: #FFFFFF; /* White text */
     --color-bold: #D53276; /* Red color for bold text */
     --color-code: #5F67B9; /* Red color for bold text */
+    --color-link: #B07E1D; /* Yellow color for links */
+    --color-quote: #333333; /* Dark grey color for quote background */
+    --color-quote-border: #FFA500; /* Orange color for quote border */
 
     --font-family-sans-serif: 'Charter', Arial, sans-serif;
     --font-size-base: 16px; /* Base font size for normal text */
@@ -50,5 +53,10 @@
   
   strong {
     color: var(--color-bold); /* Apply red color to bold text */
+  }
+
+  a {
+    color: var(--color-link); /* Apply yellow color to links */
+    text-decoration: none; /* Optional: removes underline from links */
   }
   

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # CONFIGURATION
-folder_md="./test_slides"
+folder_md="./markdown_slides"
 folder_output="./pdf" # This will be used for both PDF and HTML
 
 # Clear the screen for the splash screen

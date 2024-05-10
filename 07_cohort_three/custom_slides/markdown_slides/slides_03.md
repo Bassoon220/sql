@@ -37,9 +37,6 @@ $ echo "Data Sciences Institute"
 - Aggregations generally require a *group*
 - `GROUP BY` is mandatory any time a column aside from the one being aggregated is present
 
----
-# GROUP BY: Foundation of Aggregation
-
 For example, a query wanting to know the number of days in each month:
 
 ```
@@ -81,8 +78,6 @@ For example, a query wanting to know the number of days in each month:
 - When `COUNT` is combined with `DISTINCT`, only unique values are counted
   - `SELECT COUNT(DISTINCT product_id) ...` might produce a different value than `SELECT COUNT(product_id) ...` depending on the context of the table
 
----
-
 | vendor_id | product_id | market_date |
 |-----------|------------|-------------|
 | 1         | 1          | 2019-01-01  |
@@ -92,9 +87,6 @@ For example, a query wanting to know the number of days in each month:
 | 1         | 2          | 2019-01-03  |
 | 1         | 3          | 2019-01-02  |
 | 1         | 4          | 2019-01-02  |
-
-
----
 
 | vendor_id | count_of_distinct_products |
 |-----------|----------------------------|
@@ -232,7 +224,7 @@ Avoid averaging `dow_market_avg_temp` to get an `overall_market_avg_temp`:
 
 ---
 
-# What questions do you have about Aggregations?
+**What questions do you have about Aggregations?**
 
 ---
 
@@ -240,11 +232,6 @@ Avoid averaging `dow_market_avg_temp` to get an `overall_market_avg_temp`:
 
 - SQL allows us to query the results of another query
   - We call this a subquery
-- In a subquery, all columns need to be uniquely named
-- Subqueries can usually be run for testing purposes by highlighting them, IDE dependent
-
----
-# Subqueries: Queries Within Queries
 - Subqueries can be used in both `JOIN` and `WHERE` clauses
   - In the case of `JOIN`:
       - you want the subquery to add columns to your output
@@ -255,6 +242,9 @@ Avoid averaging `dow_market_avg_temp` to get an `overall_market_avg_temp`:
       - you are using a subquery because it is simpler than joining and filtering the columns otherwise
       - it's important to note: *you can only return a single column* in your subquery
           - **Why do we think this is?**
+- In a subquery, all columns need to be uniquely named
+- Subqueries can usually be run for testing purposes by highlighting them, IDE dependent
+
 ---
 
 # Subqueries
@@ -263,7 +253,7 @@ Avoid averaging `dow_market_avg_temp` to get an `overall_market_avg_temp`:
 
 ---
 
-### SELECT Questions? FROM (Questions?)
+**SELECT Questions? FROM (Questions?)**
 
 
 ---
@@ -281,14 +271,9 @@ Avoid averaging `dow_market_avg_temp` to get an `overall_market_avg_temp`:
 - Temporary tables can be chained in the same query
   - You can place one temporary table into another
 - Must be dropped (deleted from memory) to recreate them with the same name
-
----
-
-# Temporary ("temp") Tables
-
 - Some older versions of SQL don't allow temporary tables
 - They are *fantastic placeholders*
-  - **What scenarios can we think of where a temporary table would be particularly useful?** 💭 **Think, Pair, Share**
+  - **What scenarios can we think of where a temporary table would be particularly useful?** 💭💬 **Think, Pair, Share**
 
 ---
 
@@ -307,11 +292,6 @@ Avoid averaging `dow_market_avg_temp` to get an `overall_market_avg_temp`:
       - Many RDBMs require a semicolon terminating the `WITH` clause
       - Multiple CTEs don't use more than one `WITH` clause, but rather follow one another with a comma
   - Need to be written _before_ the final `SELECT` statement
-
----
-
-# Common Table Expressions (CTEs)
-
 - Sometimes easier than a subquery
   - If subqueries become overly complex, they can be harder to read
 - Stored in memory
@@ -325,7 +305,7 @@ Avoid averaging `dow_market_avg_temp` to get an `overall_market_avg_temp`:
 
 ---
 
-### What questions do you have?**
+**What questions do you have?**
 
 ---
 
@@ -372,7 +352,7 @@ Avoid averaging `dow_market_avg_temp` to get an `overall_market_avg_temp`:
 - `STRFTIME` converts DATE and DATETIME values into different formats
 - `STRFTIME` also allows you to extract specific "dateparts"
   - e.g. `SELECT STRFTIME('%Y','NOW')`
-  - The first argument of `STRFTIME` is flexible — you can specify more than one datepart at a time _and_ any formatting
+- The first argument of `STRFTIME` is flexible — you can specify more than one datepart at a time _and_ any formatting
   - e.g. `SELECT STRFTIME('%Y-%m','NOW')` would return 2024-02
   
 ---
@@ -418,19 +398,13 @@ Avoid averaging `dow_market_avg_temp` to get an `overall_market_avg_temp`:
   - e.g. `SELECT (STRFTIME("%s", Date1) - Date2) / {increment, e.g. 3600.0 for hours, 60.0 for minutes, etc}`
       - Be sure to include _.0_ for float precision: `ROUND` or `CAST` to integer if desired
   - `STRFTIME` works well for calculating months and years
-      - e.g., months until summer 🏖️ 
-
----
-
-# Difference between Dates (an extension of STRFTIME or DATEDIFF, flavour dependent)
-
+      - e.g., months until summer 🏖️ `SELECT STRFTIME('%m','2024-06-21') - STRFTIME('%m','NOW')`
 - We can use also use `JULIANDAY`:
   - Julian Days are _fractional_ by nature and result in a difference of days
     - e.g., difference in hours `SELECT CAST((JULIANDAY(Date1) - JULIANDAY(Date2) * 24) AS INT)`
-
 - This syntax is also fairly unique to SQLite, but is conceptually the same, so briefly I will touch on `DATEDIFF`
   - Generally, we specify a datepart, startdate, and enddate
   
 ---
 
-# What questions do you have about anything from today?
+**What questions do you have about anything from today?**

@@ -94,9 +94,7 @@ $ echo "Data Sciences Institute"
 - Assignment details and rubrics
 - Due Dates
 
----
-
-# 🚨 It is crucial you visit the repo throughout the course, as I may make minor changes and push new content.
+**It is crucial you visit the repo throughout the course, as I may make minor changes and push new content.**
 
 ---
 
@@ -148,7 +146,7 @@ $ echo "Data Sciences Institute"
 ---
 
 
-### What questions do you have about the course?
+**What questions do you have about the course?**
 
 ---
 
@@ -168,10 +166,8 @@ For live coding:
   - [FarmersMarket.db](../../05_sql/farmersmarket.db)
 - Open it in SQLite with the "Open Database" button and navigate to wherever you have saved it
 
----
 
-
-# **Good to go?**
+**Good to go?**
 
 **If not, please message Ananya or Vishnou**
 
@@ -201,11 +197,6 @@ For live coding:
   - SQL code is often less reproducible than other programming languages because it's domain specific
       - Some SQL code, especially more advanced procedural code, is reproducible within the same flavour
   - SQL's domain is databases and is based on set theory
-
-
----
-
-# SQL Fundamentals
 
 - Designed to manage data within Relational Database Management Systems (RDBMs), e.g.
   - MSSQL
@@ -237,10 +228,6 @@ For live coding:
     - Use sensible line breaks
     - Offset subqueries with indents
 
----
-
-# SQL Formatting
-
 - Code is commented in/out with `--` rather than `#`
 - Code blocks can be commented out with `/* */`
   
@@ -270,10 +257,7 @@ multiple lines
     - other, more nuanced/complex differences
       - e.g. architecture, data types, etc
 
----
-# Flavours
-
-- We are using _**SQLite**_:
+- We are using SQLite:
   - Super easy to get setup
   - Requires almost no overhead
   - Open source, _free_
@@ -291,11 +275,6 @@ multiple lines
   - Varying data types (SQLite has some unique ones!)
   - Not every command exists, but workarounds are usually possible
   - Some utilize RDBMs that feel extremely outdated
-
-
----
-
-# Flavours
 
 - Broad observations about enterprise systems:
   - Powerful and designed to handle edge cases
@@ -324,12 +303,6 @@ multiple lines
   - Usually not connected to other databases unless deemed necessary
   - Often transactional, meaning data is actively being written to by frontend systems
   - Tables are normalized
-
-
----
-
-# Databases
-
 - There are also non-relational databases, often referred to as NoSQL
   - We won't cover these
   - Common tools include: Amazon DynamoDB, Azure CosmosDB, MongoDB, Google Cloud Datastore
@@ -346,12 +319,6 @@ multiple lines
   - Have a lot of overhead, require governance, and strict rigidity
   - Tables are denormalized
   - Very common for enterprises, but losing traction in many industries
-
-
----
-
-# Data Warehouses and Data Marts
-
 - Data Marts are created from Data Warehouses to focus on a single subject 
   - Designed to make Data Warehouses easier to use
   - Data is structured, but flexibility is driven by the purpose of the Data Mart
@@ -371,11 +338,6 @@ multiple lines
   - Often data sources for machine learning pipelines live in Data Lakes
   - Inexpensive compared to Data Warehouses
   - Increasingly common for enterprises to shift towards Data Lakes, especially with support from newer tools like Snowflake, Databricks, etc, which can maximize the analytical value of a Data Lake
-
-
----
-# Data Lakes and Data Swamps
-
 - Data Swamps...are poorly governed Data Lakes
   - Lack of documentation, lack of governance, poorly designed Data Lakes become Swamps
   - Avoid building these
@@ -384,7 +346,7 @@ multiple lines
 ---
 
 
-# What questions do you have?
+**What questions do you have?**
 
 ---
 
@@ -424,25 +386,16 @@ multiple lines
 
 # Relational Database Management Systems
 
--  Relational Database Management Systems (RDBMs) are software designed to:
+- Relational Database Management Systems (RDBMs) are software designed to:
   - Store large amounts of data
   - Utilize a query language to allow easy retrieval of the data
   - Allow multiple users to access the data simultaneously
   - Manage permissions for data access
   - Mitigate data corruption and unauthorized access
 
----
-
-# Relational Database Management Systems
-
 - Generally, data is stored in a _database_
   - A database is a collection of information
   - Within a database, a collection of objects (e.g. tabular data "tables") is stored
-
-
----
-
-# Relational Database Management Systems
 
 - RDBMs allow users to define interactions between these objects, such as:
   - Establish the relationship between objects 
@@ -472,10 +425,6 @@ multiple lines
 | Akitas   | 3                      | 1                  | 3        | Double    | Medium      | 3           | 4      |
 | Samoyeds | 5                      | 3                  | 3        | Double    | Long        | 5           | 4      |
 
----
-
-# Structure of Data
-
 - Tables have Attributes and Observations
   - In SQL we call Attributes "Columns"
       - e.g. Breed, Coat Type, Coat Length
@@ -497,10 +446,6 @@ multiple lines
   - `VARCHAR`, `NVARCHAR`, `TEXT` (text strings, with a maximum length associated: 'abc')
   - `DATE`, `DATETIME`, `TIME` (dates and times: '2023-01-09', '11:11:11.000')
 - These may vary slightly by flavour (in SQLite they are simpler and less restricted)
-
-
----
-# Structure of Data
 
 - Data types are important:
   - They affect operation speed, storage size, data validity
@@ -532,9 +477,6 @@ multiple lines
     - Cannot be NULL
     - Ensures database integrity by restricting record deletion
 
----
-# Constraints
-
 - **FOREIGN KEY (FK)**
     - Creates a linkage between a column in one table and a column in another table
         - Generally, foreign keys are linked to primary keys
@@ -555,10 +497,6 @@ multiple lines
   - Database design
   - Debugging
   - Writing logical, consistent, and efficient queries
-
-
----
-# Entity Relationship Diagrams
   
 - There are three levels of detail for ERD depictions:
   - Conceptual model
@@ -610,10 +548,6 @@ Table 1: Country — Table 2: Capital City
 
 **One-to-Many**: where a given row within a table can be referenced by multiple rows in another table
 
----
-
-# Relationship Examples
-
 Table 1: Country — Table 2: States 
 
 | Table 1:Country |     | Table 2:States    |
@@ -642,9 +576,6 @@ For this example, imagine the following:
 
 Previously, A was an course instructor at DSI (python) _and_ a TA at DSI (SQL). Thomas remains the instructor for SQL. Ananya is now the course support. If a table contained Employee ID and Employee Type ID, A would be listed twice.
 
----
-# Relationship Examples
-
 Table 1: Employee — Table 2: Employee Type
 
 | Employee | Employee ID |
@@ -659,10 +590,6 @@ Table 1: Employee — Table 2: Employee Type
 | Instructor | 10      |
 | TA         | 11      |
 
----
-
-# Relationship Examples
-
 Table 3: listed twice
 
 | Employee ID |     | Type ID |
@@ -672,9 +599,6 @@ Table 3: listed twice
 | 002         | ∞:∞ | 11      |
 | 003         | ∞:∞ | 11      |
 
----
-
-# Relationship Examples
 
 We'd create additional Many-to-Many relationships if we created a course table, because A and Ananya are involved in multiple courses!
 
@@ -691,9 +615,7 @@ We'd create additional Many-to-Many relationships if we created a course table, 
       - product and vendor_inventory: *what products each vendor has available*
   - Not all tables share a relationship to one another, but all tables have at least one relationship
 
----
-
-![bg w:1000 ](images/01_farmers_market_cm.png)
+![bg right:50% w:500 ](images/01_farmers_market_cm.png)
      
 ---
 
@@ -706,18 +628,12 @@ We'd create additional Many-to-Many relationships if we created a course table, 
   - One-to-Many
   - Many-to-Many
 
----
-
-# Logical Models
-
 - Our (partial) Farmers Market database: 
   - product (5 columns) shares a One-to-Many relationship with vendor_inventory (5 columns) on product_id
   - product_category (2 columns) shares a One-to-Many relationship with product (5 columns) on product_category_id
   - `_______` shares a `_______` relationship with `_______` on vendor_id
 
----
-
-![bg w:700](images/01_farmers_market_lm.png)
+![bg right:50% w:350](images/01_farmers_market_lm.png)
 
 ---
 
@@ -731,15 +647,12 @@ We'd create additional Many-to-Many relationships if we created a course table, 
   - market_date (date) is the PK for vendor_inventory
       - **why?** 💭💬 **Think, Pair, Share**
 
----
-
-
-![bg w:1000](images/01_farmers_market_pm.png)
+![bg right:50% w:500](images/01_farmers_market_pm.png)
 
 
 ---
 
-### What questions do you have about Data Modelling?
+**What questions do you have about Data Modelling?**
 
 ---
 
@@ -753,23 +666,11 @@ We'd create additional Many-to-Many relationships if we created a course table, 
 
 At the minimum it should have employee, order, sales, customer, and book entities (tables). Determine sensible column and table design based on what you know about these concepts. Keep it simple, but work out sensible relationships to keep tables reasonably sized. Include a date table. There are several tools online you can use, I'd recommend [Lucidchart](https://www.lucidchart.com/pages/) or [Draw.io](https://www.drawio.com/).
 
----
-
-#  Assignment 1: Design a Logical Model
-
 **Q2)** We want to create employee shifts, splitting up the day into morning and evening. Add this to the ERD.
-
----
-
-#  Assignment 1: Design a Logical Model
 
 **Q3)** The store wants to keep customer addresses. Propose two architectures for the CUSTOMER_ADDRESS table, one that will retain changes, and another that will overwrite. Which is type 1, which is type 2? *Hint, search type 1 vs type 2 slowly changing dimensions*. 
 
 _**Bonus**_: Are there privacy implications to this, why or why not?
-
----
-
-#  Assignment 1: Design a Logical Model
 
 **Q4)** Review the AdventureWorks ERD here: [link](https://i.stack.imgur.com/LMu4W.gif)
 
@@ -778,6 +679,6 @@ Highlight at least two differences between it and your ERD. Would you change any
 ---
 
 
-### What questions do you have about anything from today?
+**What questions do you have about anything from today?**
 
 

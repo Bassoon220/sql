@@ -37,10 +37,6 @@ Handling NULLs effectively:
       - e.g. when col1 is NULL, it is replaced with values from col2
           - values from col2 are only present if col1 is NULL
           - if col2 is NULL, then NULL will be returned
-
----
-
-# IFNULL/ISNULL (flavour dependent) and COALESCE
       
 - `COALESCE` does this as well, but behaves slightly differently
   - `COALESCE` allows you to replace NULLs from replacement values themselves
@@ -66,10 +62,6 @@ Handling NULLs effectively:
   - Consider checking whether employees received a bonus: 
       - `SELECT COUNT(NULLIF(Bonus, 0)) FROM Employees`
   - While these may also be possible within CASE statements, the readability is improved
-
----
-# NULLIF
-
 - Because it is NULL producing, it can be useful in combination with `COALESCE`
   - Consider comparing average budgets from year to year: 
       - `SELECT AVG(COALESCE(NULLIF(current_year, previous_year), 0.00)) FROM budgets`
@@ -101,19 +93,14 @@ Handling NULLs effectively:
 # Purpose
 - Windowed Functions allow us to create groupings within groupings ("partitions")
 - Allow for greater complexity than simple SQL 
-  - In Module 3, we mentioned briefly a rolling total, e.g. a `SUM` and a `COUNT`; windowed functions allow us to return these types of results=
-
-![bg right:50% w:600](./images/04_subquery_rownumber.png)
-- Image: Teate, Chapter 7 👉
-
----
-
-# Purpose
-
+  - In Module 3, we mentioned briefly a rolling total, e.g. a `SUM` and a `COUNT`; windowed functions allow us to return these types of results
 - Often used with a subquery
   - One of the most common techniques is creating a row number `ROW_NUMBER()` per group
       - When combined with `ORDER BY`, the associated row number will be the _highest_ or _lowest_ per grouping
       - This allows you to select the min or max by setting the row number = 1 in the "outer" query (i.e. not the "inner" subquery)
+
+![bg right:50% w:600](./images/04_subquery_rownumber.png)
+- Image: Teate, Chapter 7 👉
 
 ---
 
@@ -133,24 +120,15 @@ Handling NULLs effectively:
 - Within an `OVER` clause, we can optionally use `PARTITION BY` to create groupings for the function to be applied to
   - `{desired_windowed_function} OVER (PARTITION BY [a column] ORDER BY [a column])`
 
----
-
-# PARTITION BY
-
 - Now, the function is being applied to different groups 
   - e.g. rank these values from highest to lowest within these groups
       - The ranking will restart for each group
       - Think of this like the Olympics: the top three competitors for each event get gold, silver, and bronze — the `PARTITION BY` is the event, the `ORDER BY` is the time `ASC` or points `DESC` that determine the outcome of the event
 
----
-
-# PARTITION BY
-
 - Both the `PARTITION BY` and `ORDER BY` arguments can take more than one column
   - e.g. life expectancy by country by continent 
 
-
-![](./images/04_wf_partitionby.png)
+![bg right:50% w:500](./images/04_wf_partitionby.png)
 Image: SQLiteTutorial.net
 
 ---
@@ -162,7 +140,7 @@ Image: SQLiteTutorial.net
   - Determining the top (or bottom) per group is often done through `ROW_NUMBER()`
 
 - `ROW_NUMBER()` might feel a bit like ranking `RANK()`...but it's not quite
-  - **What is the difference between `ROW_NUMBER()` and `RANK()`?** `r structure("\U1F4AD", class = "emoji")``r structure("\U1F4AC", class = "emoji")`**Think, Pair, Share**
+  - **What is the difference between `ROW_NUMBER()` and `RANK()`?** 💭💬 **Think, Pair, Share**
 
 ---
 
@@ -173,10 +151,6 @@ Image: SQLiteTutorial.net
       - `NTILE(4) OVER (PARTITON BY...ORDER BY...)`
 - `LAG` and `LEAD` allow us to create an offset of another column
   - e.g. show a previous_year_total next to a current_year_total for easy comparison
-
----
-# Other Windowed Functions
-
 - Knowing how and why to use these can make querying a lot easier
 
 ![bg right:50% w:500](./images/04_wf_types.png)
@@ -190,7 +164,7 @@ Image: SQLiteTutorial.net 👉
 
 ---
 
-### Windowed functions are hard! What questions do you have about them?
+**Windowed functions are hard! What questions do you have about them?**
 
 --- 
 
@@ -210,23 +184,18 @@ Image: SQLiteTutorial.net 👉
 
 # LTRIM & RTRIM
 
-`LTRIM` and `RTRIM` serve two purposes in SQLite.
-1. Their main function is to remove leading or trailing white spaces from strings
+- `LTRIM` and `RTRIM` serve two purposes in SQLite.
+  - Their main function is to remove leading or trailing white spaces from strings
     - This is surprisingly common — many SQL databases are populated by human input, and this is a frequently overlooked input error
-    - e.g. '    Thomas Rosenthal    '
-
----
-
-# LTRIM & RTRIM   
-
-2. Alternatively, they act similarly to `REPLACE` (coming up next), but within their specific context:
-    - `LTRIM` removes any specified set of characters from the _left_
-    - `RTRIM` removes any specified set of characters from the _right_
+    - e.g. 'Thomas Rosenthal'
+  - Alternatively, they act similarly to `REPLACE` (coming up next), but within their specific context:
+      - `LTRIM` removes any specified set of characters from the _left_
+      - `RTRIM` removes any specified set of characters from the _right_
         - The usefulness of this is going to be very case specific:
-            - e.g. wanting to remove a prefix/suffix of an ID: 
-                - `LTRIM("A189A", 'A')` would result in '189A'
-                - `RTRIM("A189A", 'A')` would result in 'A189'
-                - `REPLACE` would remove both A's: '189'
+          - e.g. wanting to remove a prefix/suffix of an ID: 
+            - `LTRIM("A189A", 'A')` would result in '189A'
+            - `RTRIM("A189A", 'A')` would result in 'A189'
+            - `REPLACE` would remove both A's: '189'
 ---
 
 # LTRIM & RTRIM
@@ -242,11 +211,6 @@ Image: SQLiteTutorial.net 👉
       - e.g. `REPLACE('A is an excellent instructor','instructor','TA')` results in 'A is an excellent TA'
   - You can also replace a character with nothing, using an empty string: `''`
       - e.g. `REPLACE('colour','u','')` results in 'color'
-
----
-
-# REPLACE
-
 - `REPLACE` statements can be strung together — the innermost function will be executed first
   - e.g. `REPLACE(REPLACE(REPLACE(REPLACE('A?lot-of,punctuation.','.',' '),',',' '),'-',' '),'?',' ')` results in 'A lot of punctuation'
 
@@ -265,10 +229,6 @@ Image: SQLiteTutorial.net 👉
   - It's always best to assume that there is some string variety
   - Sometimes a `LIKE` statement will not be an option
 
----
-
-# UPPER & LOWER
-
 | annoying_string_column |
 |------------------------|
 | WORD                   |
@@ -276,11 +236,6 @@ Image: SQLiteTutorial.net 👉
 | word                   |
 | wOrD                   |
 | DifferentWord          |
-
-
----
-
-# UPPER & LOWER
 
 - We can always use `UPPER` or `LOWER` in a `WHERE` clause, even without using the commands in the `SELECT` statement
 
@@ -323,20 +278,11 @@ Image: SQLiteTutorial.net 👉
   - Which string (i.e. column)
   - Where to begin the section (i.e. the string position to start, as an integer)
   - The (optional) number of characters to return (i.e. how far to go, as an integer)
-
----
-
-# SUBSTR ("substring")
-
 - `SUBSTR` replaces flavour specific functions like `LEFT` or `RIGHT`
   - By default `SUBSTR` counts from the left
       - e.g. `substr('a long string', 3, 4)` will return "long"
   - To count from the right, specify a negative number to start
       - e.g. `substr('a long string', -6, 6)` will return "string"
-
----
-
-# SUBSTR ("substring")
 
 ![bg right:50% w:500](./images/04_sqlite_substr_function.gif)
      
@@ -359,10 +305,6 @@ Image: SQLiteTutorial.net 👉
 - `INSTR` can help with splitting a text string on delimiters
   - By finding the distance between delimiters and extracting the appropriate characters with `SUBSTR` we can move through delimiters in text columns
   - The code get's a wild quite quickly:
-
----
-
-# INSTR (CHARINDEX flavour dependent)
 
 ```
 SELECT 
@@ -394,10 +336,6 @@ SELECT
 
 - **What happens when we apply `SELECT SUBSTR(CanadianMusicians, 0, LENGTH(CanadianMusicians)-6)` to table 1?**
 
----
-
-# LENGTH
-
 | CanadianMusicians - Table 1 | CanadianMusicians - Table 2|
 |-------------------|-------------------|
 | Neil Young        | Neil              |
@@ -407,7 +345,6 @@ SELECT
 
 ---
 
-class: top, left, inverse
 # LENGTH
 
 (`LENGTH` live coding)
@@ -422,9 +359,6 @@ class: top, left, inverse
     - "char" as in "_car_" 
     - "char" as in "*char*acter"
     - "char" as in "_care_"
----
-
-# CHAR
 - `CHAR` is hugely useful with `REPLACE`
   - Occasionally, line breaks affect SQL column validity, so `REPLACE(lf_column,CHAR(10),'')` and/or `REPLACE(cr_column,CHAR(13),'')` will be hugely useful
       - Where `CHAR(10)` is a linefeed "lf" and `CHAR(13)` is a carriage return "cr"
@@ -453,9 +387,6 @@ class: top, left, inverse
 - Can use either SQL's or regex's Boolean operators
   - e.g. `WHERE austen_books REGEXP '(sion|ice)$'`
   - Or   `WHERE austen_books REGEXP 'sion$' OR book_title REGEXP 'ice$'`
----
-
-# REGEXP (flavour dependent)
 
 | Austen Books - Table a     | Austen Books - Table b |
 |----------------------------|------------------------|
@@ -477,7 +408,7 @@ class: top, left, inverse
 
 ---
 
-### LOWER(wHaT qUeStIoNs dO yOu hAvE?)
+**LOWER(wHaT qUeStIoNs dO yOu hAvE?)**
 
 ---
 # UNION & UNION ALL

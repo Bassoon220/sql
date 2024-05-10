@@ -39,16 +39,12 @@ Other commands that are also important:
 ---
 
 # Fundamental Three Commands
-
+- Always specified in this order:
   - `SELECT` will come first
   - `FROM` will come after `SELECT`
       - when we are querying more than one table at a time, each will come after `FROM` but before `WHERE` (more on this later)
   - `WHERE` will come after `FROM` 
   - `ORDER BY` will come after `WHERE` clauses
-
----
-
-# Fundamental Three Commands
 
 - We'll sometimes use the `LIMIT` clause to look at data
   - This comes at the very end of a query
@@ -65,11 +61,6 @@ Other commands that are also important:
       - `SELECT student, course, grade ...`
   - column names with a space need to be enclosed in square brackets
       - `SELECT [poorly named column], better_column_name, AnotherColumnName`
-
----
-
-# `SELECT` Command
-
 - Within `SELECT` statements we can perform manipulations on columns
   - e.g. rename a column
       - `SELECT [poorly named column] AS better_col`
@@ -106,23 +97,16 @@ Other commands that are also important:
 
 - `WHERE` clauses are conditions that the query will follow
 - When we want to have multiple conditions, we use a single `WHERE` and then additional logical operations
-- `WHERE` clauses always return rows evaluating to `TRUE`
-  - Follows Boolean rules if more than one condition is present
-
----
-
-# `WHERE` Command
-
 ```
     SELECT *
     FROM students
     WHERE first_name = 'Thomas'
     AND last_name = 'Rosenthal'
 ```
-
 - **Notice we put string values in single quotes**
   - SQLite also allows double quotes, with a few minor caveats
-  
+- `WHERE` clauses always return rows evaluating to `TRUE`
+  - Follows Boolean rules if more than one condition is present
 ---
 
 # `WHERE` Command
@@ -135,13 +119,6 @@ Other commands that are also important:
 - equals: `=`
 - does not equal: `<>` `!=`  
   - (flavour dependent)
-
----
-
-# `WHERE` Command
-
-### Logical Operators (continued...)
-
 - greater than (equal to): `>` `>=` 
 - less than (equal to): `<` `<=`
 - `BETWEEN`
@@ -157,11 +134,6 @@ Other commands that are also important:
 - `NULL` is not a value (it's the absence of a value)
   - to check null values, we use `IS NULL` or `IS NOT NULL`
   - `= NULL` will not work
-
----
-
-# `WHERE` Command
-
 - `LIKE` allows for string wildcards
 - `%` specifies the wildcard placement
   - `country_name LIKE 'and%'`
@@ -174,12 +146,13 @@ Other commands that are also important:
       - Canada ...surely more!
 
 ---
+# `WHERE` Command
 
-# `WHERE`: Live Coding
+(`WHERE`: Live Coding)
 
 ---
 
-# What questions do you have about `SELECT`, `FROM`, `WHERE`?
+**What questions do you have about `SELECT`, `FROM`, `WHERE`?**
 
 ---
 
@@ -204,11 +177,6 @@ Other commands that are also important:
 # CASE Command
 
 - `CASE` statements allow us to introduce conditional logic into our `SELECT` statements
-
----
-
-# CASE Command
-
 - They are generally similar to `if` or `if else` statements in python, R, and other languages
   - When a condition is introduced, we check whether it evaluates to TRUE
       - If it is true, we proceed with a desired command, calculation, value, etc
@@ -216,11 +184,6 @@ Other commands that are also important:
           - If it is true, we proceed with another desired command, calculation, value, etc
               - ...all the way until we run out of conditions
   - For all FALSE conditions, we can use an `ELSE` statement if we want to
-
----
-
-# CASE Command
-
 - The results of a `CASE` statement will be a new column
 - Best practice is to name the new column using `AS new_column_name`
 
@@ -247,11 +210,6 @@ Other commands that are also important:
 
 - Not all queries will result in unique rows (i.e. duplicates are present)
   - **Can we think of why this is? Write your thoughts in the etherpad!**
-
----
-
-# DISTINCT Command
-
 - `DISTINCT` has two possible spots within a query:
   - One comes immediately after `SELECT`, before column names are specified
       - e.g. `SELECT DISTINCT songs, albums, artists...`
@@ -269,6 +227,10 @@ Other commands that are also important:
 
 ---
 
+**What questions do you have about CASE, DISTINCT?**
+
+---
+
 # Building Queries:
 
 ## Fundamental Three Commands
@@ -282,11 +244,6 @@ Other commands that are also important:
 # Joining Tables
 
 - Joins are used to combine data stored in different tables into a single table
-
----
-
-# Joining Tables
-
 - Joins are the "Cartesian product" of two tables with _conditional selection(s)_ of specific rows
   - A Cartesian product combines all possible row values with another 
     - An easy example is a deck of cards:
@@ -308,11 +265,6 @@ Other commands that are also important:
 - Joins require relationships (with one exception, `CROSS JOIN`) between tables
 - Different joins create different results
   - Join names specify which conditional selection is desired
-
----
-
-# Joining Tables
-
 - There are three join types in SQL but different joining criteria can further limit results 
 - The most permitting join is a `FULL OUTER JOIN` and the least permitting is an `INNER JOIN`
   - Let's explore what this means by looking at each of them
@@ -332,10 +284,6 @@ JOIN [right table]
 	
 ON [left table.matching column] = [right table.matching column]
 ```
-
----
-
-# Joining Tables
 
 A couple of notes:
 
@@ -401,14 +349,6 @@ A quick note on table aliasing:
 - `RIGHT JOIN` will most often produce `NULL` values
 - The "OUTER" in `RIGHT OUTER JOIN` is optional
   - Generally, OUTER seems to be excluded, but both are correct
-
-![bg right:40% w:500](./images/02_right_join.png)
-     
-Source: Image: Teate, Chapter 5
-
----
-
-# RIGHT (OUTER) JOIN
 - `RIGHT JOIN` is somewhat frowned upon, but sometimes they make sense
   - Often your query can be reorganized to use a `LEFT JOIN` instead
     - SQLite does not currently support `RIGHT JOIN`
@@ -458,10 +398,6 @@ Source: Image: Teate, Chapter 5
 
 ```
 
----
-
-# Multiple Table Joins
-
 - The order and type of joins will have significant effect on the final table
 - It's important to determine which table should be the `FROM` table
 - Sometimes you have to experiment a bit to get things right
@@ -475,4 +411,4 @@ Source: Image: Teate, Chapter 5
 
 ---
 
-# What questions do you have about anything from today?
+**What questions do you have about anything from today?**
