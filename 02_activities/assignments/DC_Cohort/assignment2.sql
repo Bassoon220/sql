@@ -212,6 +212,7 @@ Remember, CROSS JOIN will explode your table rows, so CROSS JOIN should likely b
 Think a bit about the row counts: how many distinct vendors, product names are there (x)?
 How many customers are there (y). 
 Before your final group by you should have the product of those two queries (x*y).  */
+
 --QUERY 8
 
 -- this temp table looks at the vendor_inventory table, finds vendors which have sold products
@@ -281,18 +282,30 @@ GROUP BY vendor_name
 This table will contain only products where the `product_qty_type = 'unit'`. 
 It should use all of the columns from the product table, as well as a new column for the `CURRENT_TIMESTAMP`.  
 Name the timestamp column `snapshot_timestamp`. */
+
 --QUERY 9
+DROP TABLE IF EXISTS temp.product_units;
+CREATE TEMP TABLE IF NOT EXISTS temp.product_units AS
 
-
-
+SELECT * 
+, DATETIME('now', 'localtime') as snapshot_timestamp
+FROM product
+WHERE product_qty_type = 'unit';
 
 --END QUERY
 
 
 /*2. Using `INSERT`, add a new row to the product_units table (with an updated timestamp). 
 This can be any product you desire (e.g. add another record for Apple Pie). */
+
 --QUERY 10
 
+SELECT * FROM product_units
+
+INSERT INTO product_units
+VALUES(
+	100, 'Stracciatella', '30 g', 3, 'unit', DATETIME('now', 'localtime')
+)
 
 
 
@@ -305,7 +318,8 @@ This can be any product you desire (e.g. add another record for Apple Pie). */
 HINT: If you don't specify a WHERE clause, you are going to have a bad time.*/
 --QUERY 11
 
-
+DELETE FROM product_units
+WHERE product_id = 100
 
 
 --END QUERY
@@ -329,9 +343,50 @@ Finally, make sure you have a WHERE statement to update the right row,
 When you have all of these components, you can run the update statement. */
 
 --QUERY 12
+SELECT * FROM product_units;
+
+ALTER TABLE product_units
+ADD current_quantity INT;
+
+
+-- the last quantity per product... in the vendor_inventory table, 
+-- group by vendor and product id, order by date
+-- I believe last quantity is the most recent quantity recorded by the vendor
+-- sort by rank descending, most recent date first, select the first one
+
+DROP TABLE IF EXISTS temp.last_product_quantity;
+CREATE TEMP TABLE IF NOT EXISTS temp.last_product_quantity AS
+
+SELECT x.*
+FROM( 
+	SELECT *
+	, RANK() OVER(PARTITION BY vendor_id, product_id ORDER BY market_date DESC) as test
+	FROM vendor_inventory
+) as x
+WHERE x.test = 1;
 
 
 
+-- set the current_quantity in product_units to the quantity in last_product_quantity
+-- for matching product ids
+-- also, coalesce null values to 0 in the product_units.current_quantity COLUMN
+
+SELECT 
+product_id
+, quantity
+FROM last_product_quantity;
+
+UPDATE product_units
+SET current_quantity = (
+	SELECT 
+	quantity
+	FROM last_product_quantity 
+	WHERE product_units.product_id = last_product_quantity.product_id
+)
+, current_quantity = coalesce(current_quantity,0)
+
+SELECT *
+FROM product_units
 
 --END QUERY
 
