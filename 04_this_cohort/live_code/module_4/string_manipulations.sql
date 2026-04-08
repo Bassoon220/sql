@@ -56,11 +56,22 @@ FROM customer
 
 /* 7. unicode, char */
 
+SELECT
 
+'THOMAS
+
+ROSENTHAL' as bad_space_name
+
+, REPLACE('THOMAS
+
+ROSENTHAL', (char(10)),' ') as better_linebreak -- remove all instances of the linebreak from the string
+-- char 10, ASCII code for a line break, replace a linebreak with a space
 
 
 /* 8. REGEXP in a WHERE statement */
 
-
+SELECT * 
+FROM customer
+WHERE customer_last_name REGEXP '(a)$' -- filter to customer last names ending in a
 
 --------------------------------------------------------------------------------------------------------------------------------------------
