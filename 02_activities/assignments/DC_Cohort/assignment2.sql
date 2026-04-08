@@ -157,8 +157,44 @@ HINT: There are a possibly a few ways to do this query, but if you're struggling
 with a UNION binding them. */
 --QUERY 7
 
+WITH market_total_daily_sales AS (
+	SELECT
+	market_date
+	, SUM(quantity*cost_to_customer_per_qty) AS sales
+	FROM customer_purchases AS cp
+	GROUP BY market_date -- get sales per market date
+)
+, daily_sales_ranked AS(
+	SELECT
+	market_date
+	, sales
+	,RANK() OVER(ORDER BY sales DESC) as sales_rank
+	FROM market_total_daily_sales as x -- orders and ranks descending the sales for each market_date
+	-- largest sale date is on top, rank 1
+)
+SELECT 
+market_date
+, sales
+, sales_rank
+FROM daily_sales_ranked
+WHERE sales_rank = 1
 
 
+UNION
+
+SELECT 
+market_date
+, sales
+, sales_rank_inverse
+FROM (
+	SELECT
+	market_date
+	, sales
+	,RANK() OVER(ORDER BY sales ASC) as sales_rank_inverse
+	FROM market_total_daily_sales as x -- orders and ranks ascending the sales for each market_date
+	-- lowest sale date is on top, rank 1
+)
+WHERE sales_rank_inverse = 1
 
 --END QUERY
 
@@ -178,8 +214,64 @@ How many customers are there (y).
 Before your final group by you should have the product of those two queries (x*y).  */
 --QUERY 8
 
+-- this temp table looks at the vendor_inventory table, finds vendors which have sold products
+-- and the names of those products
+DROP TABLE IF EXISTS TEMP.vendor_products_sold;
+CREATE TEMP TABLE IF NOT EXISTS temp.vendor_products_sold AS
+
+SELECT DISTINCT
+v.vendor_name
+, p.product_name
+
+, original_price
+, original_price*5 as five_sales_price
+
+FROM vendor_inventory as vi
+INNER JOIN vendor as v
+	ON v.vendor_id = vi.vendor_id
+INNER JOIN product as p
+	ON p.product_id = vi.product_id;
+
+-- this temp table lists vendor_id's of vendors which have sold something
+-- not actually needed for this question, I just wrote it while figuring out the rest
+DROP TABLE IF EXISTS TEMP.vendors_with_sales;
+CREATE TEMP TABLE IF NOT EXISTS temp.vendors_with_sales AS
+
+SELECT DISTINCT
+vendor_id
+FROM vendor_inventory;
 
 
+-- this temp table lists vendors, their products, the original price,
+-- the price of 5 products, and is cross joined with the customer TABLE
+-- this should have a column which has the amounts each vendor should get
+-- if they sold 5 products to each customer
+
+DROP TABLE IF EXISTS TEMP.five_sales_per_customer;
+CREATE TEMP TABLE IF NOT EXISTS temp.five_sales_per_customer AS
+
+WITH five_products_sold_table AS(
+	SELECT *
+	FROM temp.vendor_products_sold
+	CROSS JOIN customer
+)
+SELECT 
+vendor_name
+, product_name
+, original_price
+, five_sales_price
+, SUM(five_sales_price) as five_per_customer_amount
+FROM five_products_sold_table
+GROUP BY vendor_name, product_name;
+
+
+-- now perform the query as asked
+
+SELECT
+vendor_name
+, SUM(five_per_customer_amount) as amount_if_each_customer_gets_5_of_each_product
+FROM temp.five_sales_per_customer
+GROUP BY vendor_name
 
 --END QUERY
 
