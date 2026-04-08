@@ -56,7 +56,17 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 **HINT:** search type 1 vs type 2 slowly changing dimensions. 
 
 ```
-Your answer...
+
+From a google search, my understanding is that the question answers what type 1 and type 2 changes are for data tables.
+
+Type 1 changes overwrite data. So for the CUSTOMER_ADDRESS table, in the "address" column and the right row
+for a particular customer, when there's an address change, that table entry gets rewritten.
+
+Type 2 changes retain data by specifying how current the data is. So if there's a new address, then a new
+row would be added for that customer but with the new address and another column with some flag mentioning
+how it's the current address. The row with the previous address would be kept and be flagged as a prevous address.
+
+
 ```
 
 ***
@@ -191,5 +201,34 @@ Consider, for example, concepts of labour, bias, LLM proliferation, moderating c
 
 
 ```
-Your thoughts...
+My Thoughts
+
+Robert Lu, April 2026
+
+I think the most immediate ethical issue could be human bias during data entry, database organization, or ML model training.
+Humans decide what's important and if there are no objective measures followed, then what is the basis of the human decision?
+Even choosing which objective measure(s) could be affected by human bias. Like in my PhD research, I can choose which
+experimental techniques to do, and even (to some extent) which research questions to pursue. Maybe I make my choices based on
+what's more familiar to me, what's easily accessible. There could be better, more "optimal" choices, but I did what I did
+and one day, once the papers are published, they will be part of the scientific record. I'd say that my biases had an effect
+on the actual sum of knowledge of humankind, but it is what it is. I can only try my best and pick the best techniques
+and do as much as I can. Peer review will make sure the paper passes some minimum standards at least.
+
+That isn't to say that objectivity doesn't exist. Or at least I'm pretty sure objectivity does exist ... but to the exact
+extent, I'm not sure. I think it depends on the level of detail you're ok with with being at. Like maybe you can say that
+"Canada is a cold country", and that could be generally true or even true compared to other countries, but it definitely
+gets hot in Canada sometimes. Anyways I think this is a philosophy/philosophy of science discussion which is interesting
+but not something I've thought much about.
+
+As the article discusses, some choices probably matter more. Like what counts as a person during image classification? 
+How do/should LLMs be fine tuned? In these cases, maybe bias during training/data generation can have larger impacts on
+other people. That is a valid reason to try and reduce bias in these processes (LLM training, etc). Maybe the main point
+is that if people care about something and notice a bias, then the bias is noted. If people don't care or aren't aware, 
+then the bias either doesn't exist or doesn't matter. Bias, I think, could just be different ways of thinking between
+different people. Maybe you could say that like there's a role for personal upbringing in producing bias, but whatever. 
+I suspect that there will always exist some level of disagreement (and agreement) between people. I don't know how to solve
+this, and so I think bias will always exist (maybe some social scientists may disagree). Humans are diverse, and that's fine.
+
+
+
 ```
