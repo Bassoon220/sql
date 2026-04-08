@@ -21,9 +21,15 @@ nulls, and 'unit' for the second column with nulls.
 The `||` values concatenate the columns into strings. 
 Edit the appropriate columns -- you're making two edits -- and the NULL rows will be fixed. 
 All the other rows will remain the same. */
+
 --QUERY 1
 
-
+SELECT 
+product_name
+, product_size
+, product_qty_type
+, product_name || ', ' || coalesce(product_size,'') || ' (' || coalesce(product_qty_type,'unit') || ')' as product_list
+FROM product
 
 
 --END QUERY
@@ -39,9 +45,17 @@ each new market date for each customer, or select only the unique market dates p
 (without purchase details) and number those visits. 
 HINT: One of these approaches uses ROW_NUMBER() and one uses DENSE_RANK(). 
 Filter the visits to dates before April 29, 2022. */
+
 --QUERY 2
 
+SELECT 
+market_date
+, customer_id
+, transaction_time
+, DENSE_RANK() OVER(PARTITION BY customer_id ORDER BY market_date) as customer_visit_count_by_day
 
+FROM customer_purchases
+WHERE market_date <= '2022-04-29'
 
 
 --END QUERY
@@ -52,8 +66,19 @@ then write another query that uses this one as a subquery (or temp table) and fi
 only the customer’s most recent visit.
 HINT: Do not use the previous visit dates filter. */
 --QUERY 3
+SELECT x.*
+FROM (
+	SELECT 
+	market_date
+	, customer_id
+	, transaction_time
+	, DENSE_RANK() OVER(PARTITION BY customer_id ORDER BY market_date DESC) as recent_customer_visit
 
+	FROM customer_purchases
+	WHERE market_date <= '2022-04-29'
+) as x
 
+WHERE x.recent_customer_visit = 1 
 
 
 --END QUERY
@@ -66,8 +91,13 @@ You can make this a running count by including an ORDER BY within the PARTITION 
 Filter the visits to dates before April 29, 2022. */
 --QUERY 4
 
-
-
+SELECT
+product_id
+, customer_id
+, COUNT(customer_id) as number_purchased_by_customer
+FROM customer_purchases
+WHERE market_date <= '2022-04-29'
+GROUP BY product_id
 
 --END QUERY
 
@@ -86,7 +116,15 @@ Hint: you might need to use INSTR(product_name,'-') to find the hyphens. INSTR w
 --QUERY 5
 
 
-
+SELECT
+product_name
+--  INSTR(product_name,'-') as dash_position
+-- , substr(product_name, INSTR(product_name,'-')+1) as right_of_dash
+, CASE WHEN INSTR(product_name,'-') > 0 -- found a dash
+	THEN LTRIM(RTRIM(substr(product_name, INSTR(product_name,'-')+1 )))
+	ELSE NULL
+	END as description
+FROM product
 
 --END QUERY
 
@@ -94,8 +132,16 @@ Hint: you might need to use INSTR(product_name,'-') to find the hyphens. INSTR w
 /* 2. Filter the query to show any product_size value that contain a number with REGEXP. */
 --QUERY 6
 
-
-
+SELECT
+product_name
+, product_size
+, CASE WHEN INSTR(product_name,'-') > 0 -- found a dash
+	THEN LTRIM(RTRIM(substr(product_name, INSTR(product_name,'-')+1 )))
+	ELSE NULL
+	END as description
+FROM product
+WHERE product_size REGEXP '\d'
+-- https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview
 
 --END QUERY
 
@@ -189,6 +235,7 @@ Third, SET current_quantity = (...your select statement...), remembering that WH
 Finally, make sure you have a WHERE statement to update the right row, 
 	you'll need to use product_units.product_id to refer to the correct row within the product_units table. 
 When you have all of these components, you can run the update statement. */
+
 --QUERY 12
 
 
