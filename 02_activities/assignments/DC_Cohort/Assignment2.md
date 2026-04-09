@@ -56,7 +56,6 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 **HINT:** search type 1 vs type 2 slowly changing dimensions. 
 
 ```
-
 From a google search, my understanding is that the question answers what type 1 and type 2 changes are for data tables.
 
 Type 1 changes overwrite data. So for the CUSTOMER_ADDRESS table, in the "address" column and the right row
@@ -65,7 +64,6 @@ for a particular customer, when there's an address change, that table entry gets
 Type 2 changes retain data by specifying how current the data is. So if there's a new address, then a new
 row would be added for that customer but with the new address and another column with some flag mentioning
 how it's the current address. The row with the previous address would be kept and be flagged as a prevous address.
-
 
 ```
 
