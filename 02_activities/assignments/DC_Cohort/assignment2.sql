@@ -31,7 +31,6 @@ product_name
 , product_name || ', ' || coalesce(product_size,'') || ' (' || coalesce(product_qty_type,'unit') || ')' as product_list
 FROM product
 
-
 --END QUERY
 
 
